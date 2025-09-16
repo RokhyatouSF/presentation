@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUNU SANTÉ - Suivi Médical Innovant</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <style>
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      font-weight: 900;
+      background-color: #f7f4f4;
+    }
+
+    body {
+      overflow-x: hidden;
+      color: #007bff;
+    }
+
+    h1,
+    h2 {
+      text-align: center;
+      color: #007bff;
+    }
+
+    .full-screen {
+      display: block;
+      width: 100%;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    #masthead {
+      position: fixed;
+      z-index: 9999;
+      width: 100%;
+      background-color: #f7f4f4;
+    }
+
+    #masthead a {
+      padding: 0.5rem 1rem;
+      color: #007bff;
+    }
+
+    #panels #panels-container {
+      min-height: 100vh;
+      display: flex;
+      flex-wrap: wrap;
+      padding: 0;
+      overflow: hidden;
+      background-color: #f7f4f4;
+    }
+
+    #panels #panels-container .panel {
+      color: #007bff;
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #000;
+    }
+
+    #panels #panels-container .panel .btn {
+      background-color: #0066cc;
+      color: #fff;
+    }
+
+    .panel.gradient-blue {
+      background: linear-gradient(45deg, #003366, #005599);
+    }
+
+    a {
+      color: #007bff;
+    }
+
+    .nav-link.active {
+      color: #0066cc !important;
+    }
+
+    .navbar-nav .nav-link {
+      position: relative;
+      color: #0066cc !important;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: #007bff;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: #007bff;
+      transform: scaleX(0);
+      transform-origin: bottom right;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: bottom left;
+    }
+
+    .form-section {
+      flex: 1;
+      padding: 1rem;
+      border-right: none;
+      border-bottom: 3px solid #6e8efb;
+    }
+
+    .side-section {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: #007bff;
+      font-size: 1.2rem;
+      font-style: italic;
+      text-align: center;
+      padding: 1rem;
+      font-weight: 900;
+    }
+
+    .side-section img {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .animatedText {
+      font-size: 1.2rem;
+      color: #ff5722;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    /* Responsive Adjustments */
+    @media (min-width: 768px) {
+      #panels #panels-container {
+        flex-wrap: nowrap;
+        width: 500%;
+      }
+
+      #panels #panels-container .panel {
+        width: 100%;
+        flex-direction: row;
+        border-right: 1px solid #000;
+        border-bottom: none;
+      }
+
+      .form-section {
+        flex: 2;
+        padding: 2rem;
+        border-right: 3px solid #6e8efb;
+        border-bottom: none;
+      }
+
+      .side-section {
+        flex: 3;
+        font-size: 1.5rem;
+      }
+
+      .container {
+        flex-direction: row;
+      }
+
+      .navbar-nav .nav-link {
+        padding: 0.5rem 1rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .lead {
+        font-size: 1rem;
+      }
+
+      .side-section {
+        font-size: 1rem;
+      }
+
+      .animatedText {
+        font-size: 1rem;
+      }
+
+      .navbar-brand img {
+        max-width: 150px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="page" class="site">
+
+    <!-- En-tête -->
+    <header id="masthead" class="site-header" role="banner">
+      <nav class="anchor-nav" role="navigation">
+        <nav class="container-fluid navbar navbar-expand-lg bg-body-tertiary shadow-sm py-3">
+          <div class="container">
+            <a class="anchor navbar-brand d-flex align-items-center" href="#panel-2">
+              <img src="images/logo.png" alt="SUNU SANTÉ Logo" style="max-width: 200px;">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+              aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+              <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                  <a class="anchor nav-link fw-semibold" href="#panel-2">Accueil</a>
+                </li>
+                <li class="nav-item">
+                  <a class="anchor nav-link fw-semibold" href="#panel-3">Problème</a>
+                </li>
+                <li class="nav-item">
+                  <a class="anchor nav-link fw-semibold" href="#panel-4">Solution</a>
+                </li>
+                <li class="nav-item">
+                  <a class="anchor nav-link fw-semibold" href="#panel-5">Cibles</a>
+                </li>
+                <li class="nav-item">
+                  <a class="anchor nav-link fw-semibold" href="#panel-6">Impact</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+      </nav>
+    </header>
+
+    <!-- Contenu principal -->
+    <main id="content" class="site-content" role="main">
+
+      <!-- Sections principales -->
+      <section id="panels">
+        <div id="panels-container">
+
+          <!-- Panel Introduction -->
+          <article class="container-fluid panel full-screen gradient-blue"
+            style="background: url('images/slider3.jpg') no-repeat center center/cover; position: relative;"
+            id="panel-2">
+            <div class="container">
+              <div class="form-section">
+                <p class="lead" style="color: #007bff; font-weight: 900;">
+                  Les dossiers médicaux dispersés causent des erreurs et un suivi inefficace. SUNU SANTÉ combine mobile,
+                  NFC et IA pour un accès sécurisé et instantané aux dossiers médicaux.
+                </p>
+              </div>
+              <div class="side-section">
+                <p style="color: #007bff; font-weight: 900;">"Soins rapides et sécurisés."</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Panel Problème -->
+          <article class="container-fluid panel full-screen gradient-blue"
+            style="background: url('images/accueil.png') no-repeat center center/cover; position: relative;"
+            id="panel-3">
+            <div class="container">
+              <div class="form-section">
+                <h1>Problème</h1>
+                <p class="lead" style="font-weight: 900;">
+                  Le suivi médical est fragmenté : carnets perdus, erreurs de prescription, manque d’accès sans Internet.
+                  Cela nuit à la qualité des soins.
+                </p>
+              </div>
+              <div class="side-section">
+                <p>"Fragmentation = risques."</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Panel Solution -->
+          <article class="container-fluid panel full-screen gradient-blue"
+            style="background: url('images/slider2.jpg') no-repeat center center/cover; position: relative;"
+            id="panel-4">
+            <div class="container">
+              <div class="form-section">
+                <h1>Solution</h1>
+                <p class="lead" style="font-weight: 900;">
+                  SUNU SANTÉ offre une plateforme mobile avec carte NFC pour un accès instantané au dossier médical.
+                </p>
+                <h3 class="mt-4">Comment ça marche :</h3>
+                <ol class="list-decimal list-inside text-sm">
+                  <li>Inscription unique, carte NFC fournie.</li>
+                  <li>Scan par téléphone NFC.</li>
+                  <li>Dossier médical affiché : allergies, traitements.</li>
+                  <li>IA génère alertes et recommandations.</li>
+                </ol>
+              </div>
+              <div class="side-section">
+                <p>"Technologie au service de la santé."</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Panel Cibles -->
+          <article class="container-fluid panel full-screen gradient-blue"
+            style="background: url('images/testi-bg.jpg') no-repeat center center/cover; position: relative;"
+            id="panel-5">
+            <div class="container">
+              <div class="form-section">
+                <h1>Cibles</h1>
+                <ul class="list-disc list-inside text-sm">
+                  <li>Patients : dossier médical portable.</li>
+                  <li>Médecins : cabinets, hôpitaux avec NFC.</li>
+                  <li>Santé publique : centralisation des dossiers.</li>
+                </ul>
+              </div>
+              <div class="side-section">
+                <p>"Pour tous."</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Panel Impact -->
+          <article class="container-fluid panel full-screen gradient-blue"
+            style="background: url('images/slider.jpg') no-repeat center center/cover; position: relative;"
+            id="panel-6">
+            <div class="container">
+              <div class="form-section">
+                <h1>Impact</h1>
+                <ul class="list-disc list-inside text-sm">
+                  <li>Accès universel, même sans smartphone.</li>
+                  <li>Sécurité : alertes IA contre erreurs.</li>
+                  <li>Efficacité : coordination des soins.</li>
+                  <li>Social : suivi en zones rurales.</li>
+                  <li>Innovation : NFC et IA évolutifs.</li>
+                </ul>
+              </div>
+              <div class="side-section">
+                <p>"Santé publique améliorée."</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    gsap.registerPlugin(ScrollToPlugin, ScrollTrigger);
+
+    let panelsSection = document.querySelector("#panels"),
+      panelsContainer = document.querySelector("#panels-container"),
+      tween;
+
+    // Update GSAP animation for responsive behavior
+    function updateScrollTrigger() {
+      const panels = gsap.utils.toArray("#panels-container .panel");
+      const isMobile = window.innerWidth < 768;
+
+      // Destroy existing ScrollTrigger to avoid conflicts
+      if (tween && tween.scrollTrigger) {
+        tween.scrollTrigger.kill();
+      }
+
+      if (isMobile) {
+        // Vertical scrolling for mobile
+        gsap.set(panelsContainer, { width: "100%" });
+        tween = gsap.to(panels, {
+          yPercent: -100 * (panels.length - 1),
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#panels-container",
+            pin: true,
+            start: "top top",
+            scrub: 1,
+            snap: {
+              snapTo: 1 / (panels.length - 1),
+              inertia: false,
+              duration: { min: 0.1, max: 0.1 }
+            },
+            end: () => "+=" + (panelsContainer.offsetHeight - window.innerHeight)
+          }
+        });
+      } else {
+        // Horizontal scrolling for desktop
+        gsap.set(panelsContainer, { width: 500 + "%" });
+        tween = gsap.to(panels, {
+          xPercent: -100 * (panels.length - 1),
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#panels-container",
+            pin: true,
+            start: "top top",
+            scrub: 1,
+            snap: {
+              snapTo: 1 / (panels.length - 1),
+              inertia: false,
+              duration: { min: 0.1, max: 0.1 }
+            },
+            end: () => "+=" + (panelsContainer.offsetWidth - window.innerWidth)
+          }
+        });
+      }
+    }
+
+    // Initialize ScrollTrigger
+    updateScrollTrigger();
+
+    // Update on window resize
+    window.addEventListener("resize", updateScrollTrigger);
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll(".anchor").forEach(anchor => {
+      anchor.addEventListener("click", function (e) {
+        e.preventDefault();
+        const targetId = e.target.getAttribute("href");
+        const targetElem = document.querySelector(targetId);
+        if (targetElem) {
+          const isMobile = window.innerWidth < 768;
+          if (isMobile) {
+            // Vertical scroll for mobile
+            gsap.to(window, {
+              scrollTo: {
+                y: targetElem,
+                offsetY: 70, // Adjust for fixed header
+                autoKill: false
+              },
+              duration: 1
+            });
+          } else {
+            // Horizontal scroll for desktop
+            const panels = gsap.utils.toArray("#panels-container .panel");
+            const totalScroll = tween.scrollTrigger.end - tween.scrollTrigger.start;
+            const totalMovement = (panels.length - 1) * targetElem.offsetWidth;
+            const y = Math.round(tween.scrollTrigger.start + (targetElem.offsetLeft / totalMovement) * totalScroll);
+            gsap.to(window, {
+              scrollTo: {
+                y: y,
+                autoKill: false
+              },
+              duration: 1
+            });
+          }
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>
